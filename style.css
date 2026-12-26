@@ -1,0 +1,79 @@
+/* Couleurs du mode clair */
+:root {
+  color-scheme: light;
+  --fond: #ffffff;
+  --texte: #1a1a1a;
+  --discret: #595959;
+  --lien: #1f4e8c;
+  --filet: #b8b8b8;
+}
+/* Couleurs du mode sombre */
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --fond: #1c1c1c;
+  --texte: #e4e4e4;
+  --discret: #a8a8a8;
+  --lien: #8fb8ee;
+  --filet: #555555;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 2.5rem 1.5rem 4rem; max-width: 47rem;
+  background: var(--fond); color: var(--texte);
+  font-family: Georgia, "Times New Roman", Times, serif; font-size: 1.0625rem; line-height: 1.6;
+}
+a { color: var(--lien); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lien); outline-offset: 3px; }
+p, ul { margin: 0 0 0.8em; }
+ul { padding-left: 1.4em; }
+sup, sub { font-size: 0.72em; line-height: 0; }
+
+/* En-tête */
+.options { display: flex; justify-content: flex-end; gap: 1.5rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+.options button { padding: 0; border: 0; background: none; color: var(--lien); font: inherit; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.options button:hover { text-decoration-thickness: 2px; }
+header h1 { margin: 0; font-size: 2rem; font-weight: bold; line-height: 1.2; }
+header p { margin: 0.3rem 0 0; color: var(--discret); }
+nav { margin-top: 1.2rem; }
+nav a { display: inline-block; margin-right: 1.5rem; }
+nav a[aria-current] { color: var(--texte); text-decoration: none; font-weight: bold; }
+
+/* Photo de la page d'accueil */
+.accueil { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.accueil figure { flex: none; width: 10rem; margin: 0; }
+.accueil img { display: block; width: 100%; height: auto; }
+.accueil figcaption { margin-top: 0.3rem; color: var(--discret); font-size: 0.68rem; line-height: 1.3; text-align: center; }
+
+/* Rubriques */
+section { margin-top: 2.2rem; }
+section h2 { margin: 0 0 0.8rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--filet); font-size: 1.35rem; font-weight: bold; line-height: 1.3; }
+section h3 { margin: 1.5rem 0 0.4rem; font-size: 1.0625rem; font-weight: bold; }
+
+/* Mention en bas de la page d'accueil */
+footer { margin-top: 3.5rem; color: var(--discret); font-size: 0.8rem; }
+
+/* Tableau des chapitres */
+.chapitres { width: 100%; border-collapse: collapse; }
+.chapitres th { text-align: left; }
+.chapitres th, .chapitres td { padding: 0.35rem 1rem 0.35rem 0; border-bottom: 1px solid var(--filet); vertical-align: baseline; }
+.chapitres th:last-child, .chapitres td:last-child { padding-right: 0; }
+.chapitres td + td { white-space: nowrap; }
+
+table + p { margin-top: 1rem; }
+
+/* Passages à compléter : surlignés tant qu'ils sont là */
+mark { background: #ffe27a; color: #1a1a1a; padding: 0 0.2em; }
+
+@media (max-width: 40rem) {
+  body { padding-top: 1.2rem; }
+  header h1 { font-size: 1.75rem; }
+  .chapitres { font-size: 0.95rem; }
+  .chapitres thead { display: none; }
+  .chapitres tr { display: flex; flex-wrap: wrap; column-gap: 1.2rem; padding: 0.5rem 0; border-bottom: 1px solid var(--filet); }
+  .chapitres td { padding: 0; border: 0; }
+  .chapitres td:first-child { width: 100%; }
+  .accueil { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
+}
